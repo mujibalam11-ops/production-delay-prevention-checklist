@@ -1,192 +1,42 @@
-&lt;!DOCTYPE html&gt;
-&lt;html lang="en"&gt;
-&lt;head&gt;
-  &lt;meta charset="UTF-8"&gt;
-  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
-  &lt;title&gt;Production Delay Prevention Checklist&lt;/title&gt;
-  &lt;style&gt;
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f7fa; color: #333; }
-    .header { background: linear-gradient(135deg, #2c3e50, #3498db); color: white; padding: 2rem; text-align: center; }
-    .header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
-    .header p { opacity: 0.9; }
-    .container { max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
-    .checklist { background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); overflow: hidden; }
-    .checklist-item { display: flex; align-items: center; padding: 1rem 1.5rem; border-bottom: 1px solid #eee; cursor: pointer; transition: background 0.2s; }
-    .checklist-item:hover { background: #f8f9fa; }
-    .checklist-item input[type="checkbox"] { width: 20px; height: 20px; margin-right: 1rem; accent-color: #3498db; cursor: pointer; }
-    .checklist-item label { flex: 1; font-size: 1rem; }
-    .checklist-item input[type="checkbox"]:checked + label { text-decoration: line-through; color: #999; }
-    .checklist-item .category { font-size: 0.8rem; color: #7f8c8d; margin-left: 1rem; padding: 0.2rem 0.5rem; background: #ecf0f1; border-radius: 4px; }
-    .progress-bar { height: 6px; background: #ecf0f1; border-radius: 3px; margin: 1rem 0; }
-    .progress-fill { height: 100%; background: #2ecc71; border-radius: 3px; transition: width 0.3s; }
-    .progress-text { text-align: center; color: #666; font-size: 0.9rem; margin-bottom: 1rem; }
-    .footer { text-align: center; padding: 2rem; color: #999; font-size: 0.85rem; }
-    .stats { display: flex; justify-content: space-around; padding: 1rem; background: white; border-radius: 8px; margin-bottom: 1rem; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-    .stat-item { text-align: center; }
-    .stat-number { font-size: 1.5rem; font-weight: bold; color: #3498db; }
-    .stat-label { font-size: 0.8rem; color: #7f8c8d; }
-    .section-title { padding: 1rem 1.5rem; background: #f8f9fa; border-bottom: 2px solid #3498db; font-weight: bold; color: #2c3e50; }
-  &lt;/style&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  &lt;div class="header"&gt;
-    &lt;h1&gt;Production Delay Prevention Checklist&lt;/h1&gt;
-    &lt;p&gt;A free interactive checklist for small and mid-sized manufacturers&lt;/p&gt;
-  &lt;/div&gt;
-  &lt;div class="container"&gt;
-    &lt;div class="stats"&gt;
-      &lt;div class="stat-item"&gt;
-        &lt;span class="stat-number" id="completed"&gt;0&lt;/span&gt;
-        &lt;div&gt;Completed&lt;/div&gt;
-      &lt;/div&gt;
-      &lt;div class="stat-item"&gt;
-        &lt;span class="stat-number" id="remaining"&gt;0&lt;/span&gt;
-        &lt;div&gt;Remaining&lt;/div&gt;
-      &lt;/div&gt;
-      &lt;div class="stat-item"&gt;
-        &lt;span class="stat-number" id="percentage"&gt;0%&lt;/span&gt;
-        &lt;div&gt;Progress&lt;/div&gt;
-      &lt;/div&gt;
-    &lt;/div&gt;
-    &lt;div class="progress-bar"&gt;
-      &lt;div class="progress-fill" id="progress-fill" style="width: 0%;"&gt;&lt;/div&gt;
-    &lt;/div&gt;
-    &lt;div class="progress-text" id="progress-text"&gt;Start checking items to track your progress!&lt;/div&gt;
-    &lt;div class="checklist" id="checklist"&gt;
-      &lt;div class="section-title"&gt;Pre-Production Planning&lt;/div&gt;
-      &lt;div class="checklist-item"&gt;
-        &lt;input type="checkbox" id="item1"&gt;
-        &lt;label for="item1"&gt;Raw material availability confirmed&lt;/label&gt;
-        &lt;span class="category"&gt;Materials&lt;/span&gt;
-      &lt;/div&gt;
-      &lt;div class="checklist-item"&gt;
-        &lt;input type="checkbox" id="item2"&gt;
-        &lt;label for="item2"&gt;Equipment maintenance schedule reviewed&lt;/label&gt;
-        &lt;span class="category"&gt;Maintenance&lt;/span&gt;
-      &lt;/div&gt;
-      &lt;div class="checklist-item"&gt;
-        &lt;input type="checkbox" id="item3"&gt;
-        &lt;label for="item3"&gt;Workforce availability verified&lt;/label&gt;
-        &lt;span class="category"&gt;Labor&lt;/span&gt;
-      &lt;/div&gt;
-      &lt;div class="checklist-item"&gt;
-        &lt;input type="checkbox" id="item4"&gt;
-        &lt;label for="item4"&gt;Production timeline established&lt;/label&gt;
-        &lt;span class="category"&gt;Planning&lt;/span&gt;
-      &lt;/div&gt;
-      &lt;div class="checklist-item"&gt;
-        &lt;input type="checkbox" id="item5"&gt;
-        &lt;label for="item5"&gt;Quality standards documented&lt;/label&gt;
-        &lt;span class="category"&gt;Quality&lt;/span&gt;
-      &lt;/div&gt;
-      &lt;div class="section-title"&gt;Resource Preparation&lt;/div&gt;
-      &lt;div class="checklist-item"&gt;
-        &lt;input type="checkbox" id="item6"&gt;
-        &lt;label for="item6"&gt;Tools and fixtures inspected&lt;/label&gt;
-        &lt;span class="category"&gt;Equipment&lt;/span&gt;
-      &lt;/div&gt;
-      &lt;div class="checklist-item"&gt;
-        &lt;input type="checkbox" id="item7"&gt;
-        &lt;label for="item7"&gt;Safety protocols reviewed with team&lt;/label&gt;
-        &lt;span class="category"&gt;Safety&lt;/span&gt;
-      &lt;/div&gt;
-      &lt;div class="checklist-item"&gt;
-        &lt;input type="checkbox" id="item8"&gt;
-        &lt;label for="item8"&gt;Energy and utility capacity confirmed&lt;/label&gt;
-        &lt;span class="category"&gt;Utilities&lt;/span&gt;
-      &lt;/div&gt;
-      &lt;div class="checklist-item"&gt;
-        &lt;input type="checkbox" id="item9"&gt;
-        &lt;label for="item9"&gt;Supplier delivery dates confirmed&lt;/label&gt;
-        &lt;span class="category"&gt;Logistics&lt;/span&gt;
-      &lt;/div&gt;
-      &lt;div class="section-title"&gt;Risk Mitigation&lt;/div&gt;
-      &lt;div class="checklist-item"&gt;
-        &lt;input type="checkbox" id="item10"&gt;
-        &lt;label for="item10"&gt;Backup equipment identified&lt;/label&gt;
-        &lt;span class="category"&gt;Risk&lt;/span&gt;
-      &lt;/div&gt;
-      &lt;div class="checklist-item"&gt;
-        &lt;input type="checkbox" id="item11"&gt;
-        &lt;label for="item11"&gt;Contingency plan documented&lt;/label&gt;
-        &lt;span class="category"&gt;Risk&lt;/span&gt;
-      &lt;/div&gt;
-      &lt;div class="checklist-item"&gt;
-        &lt;input type="checkbox" id="item12"&gt;
-        &lt;label for="item12"&gt;Supply chain alternatives mapped&lt;/label&gt;
-        &lt;span class="category"&gt;Logistics&lt;/span&gt;
-      &lt;/div&gt;
-      &lt;div class="checklist-item"&gt;
-        &lt;input type="checkbox" id="item13"&gt;
-        &lt;label for="item13"&gt;Critical path analysis completed&lt;/label&gt;
-        &lt;span class="category"&gt;Planning&lt;/span&gt;
-      &lt;/div&gt;
-      &lt;div class="section-title"&gt;Communication&lt;/div&gt;
-      &lt;div class="checklist-item"&gt;
-        &lt;input type="checkbox" id="item14"&gt;
-        &lt;label for="item14"&gt;Stakeholder notification plan ready&lt;/label&gt;
-        &lt;span class="category"&gt;Communication&lt;/span&gt;
-      &lt;/div&gt;
-      &lt;div class="checklist-item"&gt;
-        &lt;input type="checkbox" id="item15"&gt;
-        &lt;label for="item15"&gt;Daily standup schedule set&lt;/label&gt;
-        &lt;span class="category"&gt;Communication&lt;/span&gt;
-      &lt;/div&gt;
-      &lt;div class="checklist-item"&gt;
-        &lt;input type="checkbox" id="item16"&gt;
-        &lt;label for="item16"&gt;Escalation procedures documented&lt;/label&gt;
-        &lt;span class="category"&gt;Communication&lt;/span&gt;
-      &lt;/div&gt;
-    &lt;/div&gt;
-    &lt;div class="footer"&gt;
-      &lt;p&gt;Production Delay Prevention Checklist - Free for small and mid-sized manufacturers&lt;/p&gt;
-      &lt;p&gt;Track your preparedness and minimize production delays.&lt;/p&gt;
-    &lt;/div&gt;
-  &lt;/div&gt;
-  &lt;script&gt;
-    function updateProgress() {
-      const checkboxes = document.querySelectorAll('.checklist-item input[type="checkbox"]');
-      const completed = Array.from(checkboxes).filter(cb =&gt; cb.checked).length;
-      const total = checkboxes.length;
-      const remaining = total - completed;
-      const percentage = total &gt; 0 ? Math.round((completed / total) * 100) : 0;
-      
-      document.getElementById('completed').textContent = completed;
-      document.getElementById('remaining').textContent = remaining;
-      document.getElementById('percentage').textContent = percentage + '%';
-      document.getElementById('progress-fill').style.width = percentage + '%';
-      
-      const messages = [
-        { min: 0, max: 25, text: "Keep going! You're making progress." },
-        { min: 26, max: 50, text: "Halfway there! Great job!" },
-        { min: 51, max: 75, text: "Almost there! Keep it up!" },
-        { min: 76, max: 100, text: "Excellent work! Production is well-prepared!" }
-      ];
-      
-      const msg = messages.find(m =&gt; percentage &gt;= m.min &amp;&amp; percentage &lt;= m.max);
-      if (msg) {
-        document.getElementById('progress-text').textContent = msg.text;
-      }
-      
-      const checkedItems = Array.from(checkboxes).filter(cb =&gt; cb.checked).map(cb =&gt; cb.id);
-      localStorage.setItem('checklist-state', JSON.stringify(checkedItems));
-    }
-    
-    document.addEventListener('DOMContentLoaded', () =&gt; {
-      const saved = localStorage.getItem('checklist-state');
-      if (saved) {
-        const checkedItems = JSON.parse(saved);
-        checkedItems.forEach(id =&gt; {
-          const cb = document.getElementById(id);
-          if (cb) cb.checked = true;
-        });
-      }
-      updateProgress();
-      document.querySelectorAll('.checklist-item input[type="checkbox"]').forEach(cb =&gt; {
-        cb.addEventListener('change', updateProgress);
-      });
-    });
-  &lt;/script&gt;
-&lt;/body&gt;
-&lt;/html&gt;
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A practical 12-point production delay prevention checklist for small and mid-sized manufacturers.">
+<title>Production Delay Prevention Checklist</title>
+<style>
+:root{--navy:#0b1220;--panel:#14243a;--blue:#4f8cff;--cyan:#54d6d0;--ink:#172235;--muted:#64748b;--line:#e5ebf2;--paper:#f5f8fc}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.6 Arial,sans-serif;color:var(--ink)}a{text-decoration:none;color:inherit}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}.nav{background:var(--navy);color:white;padding:20px 0}.brand{font-weight:800;letter-spacing:.03em}.brand span{color:var(--cyan)}.hero{background:radial-gradient(circle at 80% 25%,#1b4770,transparent 36%),linear-gradient(120deg,#0b1220,#122941);color:white;padding:76px 0}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:.16em;font-weight:700;text-transform:uppercase}.hero h1{font-size:clamp(38px,5vw,64px);line-height:1.05;letter-spacing:-.04em;margin:18px 0}.hero h1 em{font-style:normal;color:var(--cyan)}.hero p{color:#c1ccda;max-width:600px}.btn{display:inline-block;padding:13px 20px;border-radius:8px;background:linear-gradient(100deg,var(--blue),var(--cyan));color:#071321;font-weight:800;border:0;cursor:pointer}.btn.alt{background:transparent;border:1px solid #73869d;color:white;margin-left:8px}.dashboard{background:#102037;border:1px solid #3a536f;border-radius:16px;padding:22px;box-shadow:0 25px 60px #0005}.dashhead{display:flex;justify-content:space-between;color:#d7e4f2;border-bottom:1px solid #ffffff20;padding-bottom:12px}.live{color:#7ce0bd}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.stat{background:#ffffff0d;border:1px solid #ffffff15;border-radius:9px;padding:13px}.stat small{display:block;color:#9fb1c7;font-size:11px}.stat b{font-size:22px;color:white}.bars{display:grid;gap:13px}.bar{height:7px;background:#263d58;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan))}.section{padding:70px 0}.soft{background:var(--paper)}h2{font-size:clamp(28px,4vw,42px);line-height:1.15;letter-spacing:-.03em;margin:8px 0 14px}.center{text-align:center}.sub{color:var(--muted);max-width:680px;margin:0 auto}.kicker{color:#3979df;font-size:12px;font-weight:800;letter-spacing:.14em}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:35px}.card{padding:20px;background:white;border:1px solid var(--line);border-radius:12px}.card b{display:block;margin:9px 0}.card p{font-size:13px;color:var(--muted);margin:0}.checkgrid{display:grid;grid-template-columns:320px 1fr;gap:30px;align-items:start;margin-top:36px}.score{background:var(--navy);color:white;border-radius:14px;padding:25px;position:sticky;top:20px}.score h3{margin:0 0 8px;font-size:22px}.score p{color:#b6c5d6;font-size:13px}.score strong{font-size:34px}.track{height:8px;background:#293b52;border-radius:9px;margin:12px 0;overflow:hidden}.track i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan))}.result{font-size:13px;color:#c3d0df;min-height:55px}.groups{display:grid;gap:14px}.group{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:white}.ghead{background:#f8fafc;padding:15px 18px;display:flex;justify-content:space-between;font-weight:800}.ghead small{color:var(--muted);font-size:11px}.items{padding:4px 18px}.item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #edf1f5;cursor:pointer}.item:last-child{border:0}.item input{width:18px;height:18px;accent-color:#3979df;flex:none;margin-top:3px}.item b{display:block;font-size:14px}.item small{display:block;color:var(--muted);font-size:12px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.plain{background:white;border:1px solid #ccd7e4;color:#23344a}.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}.benefit{padding:24px;border:1px solid var(--line);border-radius:12px}.benefit b{font-size:25px;color:var(--blue)}.cta{background:linear-gradient(120deg,#0b1220,#153653);color:white;padding:65px 0}.ctagrid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.cta p{color:#c0cddd}.form{background:white;color:var(--ink);border-radius:14px;padding:24px}.form label{display:block;font-size:12px;font-weight:700;margin:12px 0 5px}.form input,.form select{width:100%;padding:11px;border:1px solid #d6e0eb;border-radius:7px;font:14px Arial}.form button{width:100%;margin-top:16px}.note{font-size:11px;color:#738196}.faq{max-width:760px;margin:30px auto}.faq details{border-bottom:1px solid var(--line);padding:15px}.faq summary{font-weight:700;cursor:pointer}.faq p{color:var(--muted);font-size:14px}.footer{background:#080f1b;color:#9cabbc;padding:25px 0;font-size:12px}
+@media(max-width:800px){.hero-grid,.checkgrid,.ctagrid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.score{position:static}.hero{padding:55px 0}.btn.alt{margin:10px 0 0}}@media(max-width:480px){.cards,.benefits{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+@media print{.nav,.hero,.cards,.cta,.footer,.actions,.score button{display:none!important}.section{padding:10px 0}.checkgrid{display:block}.score{position:static;background:white;color:black;padding:10px}.score p,.result{color:#333}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap brand">PRODUCTION <span>PULSE</span> &nbsp;|&nbsp; OPERATIONS IMPROVEMENT</div></header>
+<main>
+<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">A practical guide for manufacturing owners</div><h1>STOP PRODUCTION DELAYS <em>BEFORE THEY COST YOU.</em></h1><p>Missed deliveries, material shortages and unexpected downtime rarely happen without warning. Use this practical 12-point checklist to spot the gaps before they become expensive disruptions.</p><a class="btn" href="#checklist">Take the free checklist ↓</a><a class="btn alt" href="#contact">Request an assessment</a><p class="note">Free self-assessment · No software required · Takes about 5 minutes</p></div><div class="dashboard"><div class="dashhead"><b>PRODUCTION VISIBILITY</b><span class="live">● LIVE OVERVIEW</span></div><div class="stats"><div class="stat"><small>CHECKPOINTS</small><b>12</b></div><div class="stat"><small>RISK AREAS</small><b>04</b></div><div class="stat"><small>TIME NEEDED</small><b>5m</b></div></div><div class="bars"><small style="color:#b7c7d9">Inventory readiness</small><div class="bar"><i style="width:78%"></i></div><small style="color:#b7c7d9">Production planning</small><div class="bar"><i style="width:62%"></i></div><small style="color:#b7c7d9">Machine & workforce visibility</small><div class="bar"><i style="width:85%"></i></div><small style="color:#b7c7d9">Quality & delivery control</small><div class="bar"><i style="width:70%"></i></div></div></div></div></section>
+<section class="section"><div class="wrap center"><div class="kicker">WHERE DELAYS BEGIN</div><h2>Small blind spots can create expensive production delays.</h2><p class="sub">A late supplier, an unavailable machine or an unnoticed quality issue can affect the entire delivery schedule. Better visibility helps your team act earlier.</p><div class="cards"><article class="card">📦<b>Material shortages</b><p>Critical stock runs out before anyone notices the risk.</p></article><article class="card">⚙️<b>Planning bottlenecks</b><p>Jobs are scheduled without a clear view of capacity.</p></article><article class="card">🏭<b>Unplanned downtime</b><p>Machine stoppages and staff gaps are escalated too late.</p></article><article class="card">🚚<b>Delivery pressure</b><p>Quality issues and missed milestones surface at the last minute.</p></article></div></div></section>
+<section class="section soft" id="checklist"><div class="wrap"><div class="center"><div class="kicker">YOUR 12-POINT SELF-ASSESSMENT</div><h2>The Production Delay Prevention Checklist</h2><p class="sub">Tick each statement that is already consistently in place at your facility. Leave it unchecked if the process is missing, informal or unreliable.</p></div><div class="checkgrid"><aside class="score"><h3>Your readiness score</h3><p>Unchecked items indicate possible blind spots. Your score updates as you work through the checklist.</p><div><strong id="score">0</strong> <span>/ 12 attention areas</span></div><div class="track"><i id="progress"></i></div><div class="result" id="result">Start ticking the checklist to see your operational risk level.</div><button class="btn" onclick="window.print()">Print / Save as PDF</button><p class="note">Your answers stay in this browser. They are not uploaded.</p></aside><div><div class="groups">
+<div class="group"><div class="ghead">01 / Raw material & inventory <small>3 CHECKS</small></div><div class="items">
+<label class="item"><input type="checkbox"><span><b>Critical raw materials are checked daily.</b><small>Stock availability is verified against upcoming production needs.</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Low-stock alerts or reorder levels are defined.</b><small>The team gets an early warning before materials run out.</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Supplier purchase orders are tracked until receipt.</b><small>Expected delivery dates and delays are visible to production.</small></span></label></div></div>
+<div class="group"><div class="ghead">02 / Production planning <small>3 CHECKS</small></div><div class="items">
+<label class="item"><input type="checkbox"><span><b>A daily production plan is shared with the team.</b><small>Priorities, quantities and target completion times are clear.</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Bottlenecks are identified before the shift starts.</b><small>Capacity constraints and jobs at risk are reviewed in advance.</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Machine availability is checked before jobs are scheduled.</b><small>Planned maintenance and machine constraints are considered.</small></span></label></div></div>
+<div class="group"><div class="ghead">03 / Workforce & machine monitoring <small>3 CHECKS</small></div><div class="items">
+<label class="item"><input type="checkbox"><span><b>Employee availability and shift allocation are confirmed.</b><small>Critical roles have coverage and absences are communicated early.</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Machine downtime is recorded with a reason.</b><small>Breakdowns, stoppages and restart times are captured consistently.</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Production delays are escalated as soon as they occur.</b><small>The right supervisor or owner is notified before the delay grows.</small></span></label></div></div>
+<div class="group"><div class="ghead">04 / Quality & delivery <small>3 CHECKS</small></div><div class="items">
+<label class="item"><input type="checkbox"><span><b>Quality issues are detected at defined checkpoints.</b><small>In-process checks reduce late-stage rejection and rework.</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Actual production progress is compared with deadlines.</b><small>Jobs falling behind plan are visible before dispatch becomes urgent.</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Customers are informed early when delivery is at risk.</b><small>There is a clear process to communicate revised dates and actions.</small></span></label></div></div>
+</div><div class="actions"><button class="btn plain" onclick="resetChecks()">Reset answers</button><a class="btn" href="#contact">Discuss my result →</a></div></div></div></div></section>
+<section class="section"><div class="wrap center"><div class="kicker">FROM CHECKLIST TO CONTROL</div><h2>What better visibility can make possible</h2><p class="sub">You don’t need to automate everything at once. Start with the recurring delays that cost you the most time, money or customer confidence.</p><div class="benefits"><article class="benefit"><b>01</b><h3>Know what may run out</h3><p>Inventory thresholds and purchase-order follow-ups help teams spot material risks earlier.</p></article><article class="benefit"><b>02</b><h3>See jobs falling behind</h3><p>Production updates and exception alerts bring attention to bottlenecks sooner.</p></article><article class="benefit"><b>03</b><h3>Escalate before it’s urgent</h3><p>Automated notifications help the right people act on downtime, quality and delivery risks.</p></article></div></div></section>
+<section class="cta" id="contact"><div class="wrap ctagrid"><div><div class="eyebrow">TAKE THE NEXT STEP</div><h2>Find the delays your factory could prevent.</h2><p>Request a complimentary AI Automation Opportunity Assessment. We’ll help you identify a practical starting point based on your current process, not a one-size-fits-all software pitch.</p><p class="note">For small and mid-sized manufacturing businesses looking to improve operational visibility.</p></div><form class="form" id="leadForm"><h3>Request your free assessment</h3><p class="note">Share a few details and we’ll prepare an enquiry email for you.</p><label>Your name *</label><input name="name" required placeholder="Full name"><label>Business email *</label><input name="email" type="email" required placeholder="you@company.com"><label>Company name *</label><input name="company" required placeholder="Your manufacturing business"><label>Manufacturing segment</label><select name="industry"><option value="">Select your segment</option><option>Auto components</option><option>Electrical & electronics</option><option>Industrial equipment</option><option>Metal fabrication</option><option>Plastics & packaging</option><option>Food processing</option><option>Textiles & apparel</option><option>Other manufacturing</option></select><button class="btn" type="submit">Request my assessment →</button><p class="note">Note: this form opens your email app; it does not store submissions online.</p></form></div></section>
+<section class="section"><div class="wrap center"><div class="kicker">COMMON QUESTIONS</div><h2>Good operations start with good questions.</h2><div class="faq"><details><summary>Who is this checklist designed for?</summary><p>Owners, plant managers and operations leaders at small and mid-sized manufacturing businesses.</p></details><details><summary>Does this require software or technical knowledge?</summary><p>No. It is a practical self-assessment you can complete using your current understanding of factory operations.</p></details><details><summary>Is the score a formal audit?</summary><p>No. It is an awareness tool, not a compliance audit or a guarantee of performance.</p></details></div></div></section>
+</main><footer class="footer"><div class="wrap">PRODUCTION PULSE · Production Delay Prevention Checklist · Free owner resource</div></footer>
+<script>
+const boxes=[...document.querySelectorAll('.item input')];function update(){const n=boxes.filter(x=>!x.checked).length;document.getElementById('score').textContent=n;document.getElementById('progress').style.width=(n/12*100)+'%';let t='All checks are marked in place. Keep reviewing them regularly.';if(n>=1&&n<=2)t='Good operational visibility. Keep routines consistent and review exceptions.';if(n>=3&&n<=5)t='Some improvement opportunities. Prioritise unchecked items with the highest impact.';if(n>=6&&n<=9)t='Elevated delay risk. Several controls may need clearer ownership or better visibility.';if(n>=10)t='High exposure. Start with the most urgent material, machine and delivery risks.';document.getElementById('result').textContent=t}boxes.forEach(x=>x.addEventListener('change',update));function resetChecks(){boxes.forEach(x=>x.checked=false);update()}update();document.getElementById('leadForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);const subject=encodeURIComponent('Production Delay Prevention – Assessment Request');const body=encodeURIComponent('Hello, I would like to request a complimentary AI Automation Opportunity Assessment.\n\nName: '+f.get('name')+'\nBusiness email: '+f.get('email')+'\nCompany: '+f.get('company')+'\nManufacturing segment: '+(f.get('industry')||'Not specified')+'\nUnchecked checklist items: '+boxes.filter(x=>!x.checked).length+' / 12');window.location.href='mailto:hello@example.com?subject='+subject+'&body='+body;});
+</script></body></html>
