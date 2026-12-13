@@ -1,0 +1,192 @@
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Production Delay Prevention Checklist&lt;/title&gt;
+  &lt;style&gt;
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f5f7fa; color: #333; }
+    .header { background: linear-gradient(135deg, #2c3e50, #3498db); color: white; padding: 2rem; text-align: center; }
+    .header h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .header p { opacity: 0.9; }
+    .container { max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+    .checklist { background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); overflow: hidden; }
+    .checklist-item { display: flex; align-items: center; padding: 1rem 1.5rem; border-bottom: 1px solid #eee; cursor: pointer; transition: background 0.2s; }
+    .checklist-item:hover { background: #f8f9fa; }
+    .checklist-item input[type="checkbox"] { width: 20px; height: 20px; margin-right: 1rem; accent-color: #3498db; cursor: pointer; }
+    .checklist-item label { flex: 1; font-size: 1rem; }
+    .checklist-item input[type="checkbox"]:checked + label { text-decoration: line-through; color: #999; }
+    .checklist-item .category { font-size: 0.8rem; color: #7f8c8d; margin-left: 1rem; padding: 0.2rem 0.5rem; background: #ecf0f1; border-radius: 4px; }
+    .progress-bar { height: 6px; background: #ecf0f1; border-radius: 3px; margin: 1rem 0; }
+    .progress-fill { height: 100%; background: #2ecc71; border-radius: 3px; transition: width 0.3s; }
+    .progress-text { text-align: center; color: #666; font-size: 0.9rem; margin-bottom: 1rem; }
+    .footer { text-align: center; padding: 2rem; color: #999; font-size: 0.85rem; }
+    .stats { display: flex; justify-content: space-around; padding: 1rem; background: white; border-radius: 8px; margin-bottom: 1rem; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    .stat-item { text-align: center; }
+    .stat-number { font-size: 1.5rem; font-weight: bold; color: #3498db; }
+    .stat-label { font-size: 0.8rem; color: #7f8c8d; }
+    .section-title { padding: 1rem 1.5rem; background: #f8f9fa; border-bottom: 2px solid #3498db; font-weight: bold; color: #2c3e50; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;div class="header"&gt;
+    &lt;h1&gt;Production Delay Prevention Checklist&lt;/h1&gt;
+    &lt;p&gt;A free interactive checklist for small and mid-sized manufacturers&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="container"&gt;
+    &lt;div class="stats"&gt;
+      &lt;div class="stat-item"&gt;
+        &lt;span class="stat-number" id="completed"&gt;0&lt;/span&gt;
+        &lt;div&gt;Completed&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="stat-item"&gt;
+        &lt;span class="stat-number" id="remaining"&gt;0&lt;/span&gt;
+        &lt;div&gt;Remaining&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="stat-item"&gt;
+        &lt;span class="stat-number" id="percentage"&gt;0%&lt;/span&gt;
+        &lt;div&gt;Progress&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="progress-bar"&gt;
+      &lt;div class="progress-fill" id="progress-fill" style="width: 0%;"&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="progress-text" id="progress-text"&gt;Start checking items to track your progress!&lt;/div&gt;
+    &lt;div class="checklist" id="checklist"&gt;
+      &lt;div class="section-title"&gt;Pre-Production Planning&lt;/div&gt;
+      &lt;div class="checklist-item"&gt;
+        &lt;input type="checkbox" id="item1"&gt;
+        &lt;label for="item1"&gt;Raw material availability confirmed&lt;/label&gt;
+        &lt;span class="category"&gt;Materials&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class="checklist-item"&gt;
+        &lt;input type="checkbox" id="item2"&gt;
+        &lt;label for="item2"&gt;Equipment maintenance schedule reviewed&lt;/label&gt;
+        &lt;span class="category"&gt;Maintenance&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class="checklist-item"&gt;
+        &lt;input type="checkbox" id="item3"&gt;
+        &lt;label for="item3"&gt;Workforce availability verified&lt;/label&gt;
+        &lt;span class="category"&gt;Labor&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class="checklist-item"&gt;
+        &lt;input type="checkbox" id="item4"&gt;
+        &lt;label for="item4"&gt;Production timeline established&lt;/label&gt;
+        &lt;span class="category"&gt;Planning&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class="checklist-item"&gt;
+        &lt;input type="checkbox" id="item5"&gt;
+        &lt;label for="item5"&gt;Quality standards documented&lt;/label&gt;
+        &lt;span class="category"&gt;Quality&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class="section-title"&gt;Resource Preparation&lt;/div&gt;
+      &lt;div class="checklist-item"&gt;
+        &lt;input type="checkbox" id="item6"&gt;
+        &lt;label for="item6"&gt;Tools and fixtures inspected&lt;/label&gt;
+        &lt;span class="category"&gt;Equipment&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class="checklist-item"&gt;
+        &lt;input type="checkbox" id="item7"&gt;
+        &lt;label for="item7"&gt;Safety protocols reviewed with team&lt;/label&gt;
+        &lt;span class="category"&gt;Safety&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class="checklist-item"&gt;
+        &lt;input type="checkbox" id="item8"&gt;
+        &lt;label for="item8"&gt;Energy and utility capacity confirmed&lt;/label&gt;
+        &lt;span class="category"&gt;Utilities&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class="checklist-item"&gt;
+        &lt;input type="checkbox" id="item9"&gt;
+        &lt;label for="item9"&gt;Supplier delivery dates confirmed&lt;/label&gt;
+        &lt;span class="category"&gt;Logistics&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class="section-title"&gt;Risk Mitigation&lt;/div&gt;
+      &lt;div class="checklist-item"&gt;
+        &lt;input type="checkbox" id="item10"&gt;
+        &lt;label for="item10"&gt;Backup equipment identified&lt;/label&gt;
+        &lt;span class="category"&gt;Risk&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class="checklist-item"&gt;
+        &lt;input type="checkbox" id="item11"&gt;
+        &lt;label for="item11"&gt;Contingency plan documented&lt;/label&gt;
+        &lt;span class="category"&gt;Risk&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class="checklist-item"&gt;
+        &lt;input type="checkbox" id="item12"&gt;
+        &lt;label for="item12"&gt;Supply chain alternatives mapped&lt;/label&gt;
+        &lt;span class="category"&gt;Logistics&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class="checklist-item"&gt;
+        &lt;input type="checkbox" id="item13"&gt;
+        &lt;label for="item13"&gt;Critical path analysis completed&lt;/label&gt;
+        &lt;span class="category"&gt;Planning&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class="section-title"&gt;Communication&lt;/div&gt;
+      &lt;div class="checklist-item"&gt;
+        &lt;input type="checkbox" id="item14"&gt;
+        &lt;label for="item14"&gt;Stakeholder notification plan ready&lt;/label&gt;
+        &lt;span class="category"&gt;Communication&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class="checklist-item"&gt;
+        &lt;input type="checkbox" id="item15"&gt;
+        &lt;label for="item15"&gt;Daily standup schedule set&lt;/label&gt;
+        &lt;span class="category"&gt;Communication&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class="checklist-item"&gt;
+        &lt;input type="checkbox" id="item16"&gt;
+        &lt;label for="item16"&gt;Escalation procedures documented&lt;/label&gt;
+        &lt;span class="category"&gt;Communication&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="footer"&gt;
+      &lt;p&gt;Production Delay Prevention Checklist - Free for small and mid-sized manufacturers&lt;/p&gt;
+      &lt;p&gt;Track your preparedness and minimize production delays.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;script&gt;
+    function updateProgress() {
+      const checkboxes = document.querySelectorAll('.checklist-item input[type="checkbox"]');
+      const completed = Array.from(checkboxes).filter(cb =&gt; cb.checked).length;
+      const total = checkboxes.length;
+      const remaining = total - completed;
+      const percentage = total &gt; 0 ? Math.round((completed / total) * 100) : 0;
+      
+      document.getElementById('completed').textContent = completed;
+      document.getElementById('remaining').textContent = remaining;
+      document.getElementById('percentage').textContent = percentage + '%';
+      document.getElementById('progress-fill').style.width = percentage + '%';
+      
+      const messages = [
+        { min: 0, max: 25, text: "Keep going! You're making progress." },
+        { min: 26, max: 50, text: "Halfway there! Great job!" },
+        { min: 51, max: 75, text: "Almost there! Keep it up!" },
+        { min: 76, max: 100, text: "Excellent work! Production is well-prepared!" }
+      ];
+      
+      const msg = messages.find(m =&gt; percentage &gt;= m.min &amp;&amp; percentage &lt;= m.max);
+      if (msg) {
+        document.getElementById('progress-text').textContent = msg.text;
+      }
+      
+      const checkedItems = Array.from(checkboxes).filter(cb =&gt; cb.checked).map(cb =&gt; cb.id);
+      localStorage.setItem('checklist-state', JSON.stringify(checkedItems));
+    }
+    
+    document.addEventListener('DOMContentLoaded', () =&gt; {
+      const saved = localStorage.getItem('checklist-state');
+      if (saved) {
+        const checkedItems = JSON.parse(saved);
+        checkedItems.forEach(id =&gt; {
+          const cb = document.getElementById(id);
+          if (cb) cb.checked = true;
+        });
+      }
+      updateProgress();
+      document.querySelectorAll('.checklist-item input[type="checkbox"]').forEach(cb =&gt; {
+        cb.addEventListener('change', updateProgress);
+      });
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
